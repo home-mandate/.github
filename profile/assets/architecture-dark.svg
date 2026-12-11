@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552" role="img" aria-labelledby="t d">
+<title id="t">How Home-Mandate fits together</title>
+<desc id="d">AI agents reach the gateway at home over MCP: from the cloud through a relay that anyone may run, where TLS ends at home; from the home network directly. The gateway is the only place that decides: MCP and OAuth for agents, mandates with allow, ask and deny, approvals by the household, a tamper-evident audit log, a web UI with a complete API, the relay client and the CT watch. Adapters connect the gateway to a platform and its devices: Home Assistant is available, KNX is planned, more platforms in any language. Open specifications with conformance tests underneath: the Relay Specification, the Home-Mandate Specification with spec, spec-ts and spec-py, and a planned Gateway Specification for the public API and the adapter protocol.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #E6EDF3; }
+.t { fill: #DCE3F7; font-weight: 600; font-size: 15px; }
+.g { fill: #DCE3F7; font-weight: 700; font-size: 19px; }
+.s { font-size: 13px; }
+.m { fill: #9198A1; font-size: 12px; }
+.ok { fill: #B4C0EA; font-size: 12px; font-weight: 600; }
+.lbl { fill: #9198A1; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
+.c { text-anchor: middle; }
+.box { fill: #161B22; stroke: #56638F; stroke-width: 1.2; }
+.dash { fill: #0F141B; stroke: #56638F; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.gw { fill: #2A2414; stroke: #FFD27A; stroke-width: 2.2; }
+.home { fill: #0F141B; stroke: #56638F; stroke-width: 1.2; stroke-dasharray: 7 5; }
+.ln { stroke: #56638F; stroke-width: 1.6; fill: none; }
+.sep { stroke: #FFD27A; stroke-width: 1; opacity: 0.6; }
+.dot { fill: #FFD27A; }
+.ah { fill: #56638F; }
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker>
+</defs>
+
+<!-- the home: everything right of the relay, plus the home network at the lower left -->
+<path class="home" d="M383,20 H927 A18,18 0 0 1 945,38 V407 A18,18 0 0 1 927,425 H28 A18,18 0 0 1 10,407 V288 A18,18 0 0 1 28,270 H347 A18,18 0 0 0 365,252 V38 A18,18 0 0 1 383,20 Z"/>
+<text class="lbl" x="20" y="44">INTERNET</text>
+<text class="lbl" x="929" y="44" text-anchor="end">AT HOME</text>
+
+<!-- agent in the cloud, relay -->
+<rect class="box" x="20" y="152" width="150" height="60" rx="10"/>
+<text class="t c" x="95" y="177">AI agent</text>
+<text class="m c" x="95" y="197">in the cloud</text>
+<line class="ln" x1="171" y1="182" x2="199" y2="182" marker-start="url(#a)" marker-end="url(#a)"/>
+<text class="m c" x="185" y="173" style="font-size:10.5px">MCP</text>
+<rect class="box" x="200" y="152" width="140" height="60" rx="10"/>
+<text class="t c" x="270" y="177">Relay</text>
+<text class="m c" x="270" y="197">anyone may run one</text>
+<line class="ln" x1="341" y1="182" x2="384" y2="182" marker-start="url(#a)" marker-end="url(#a)"/>
+<text class="m c" x="270" y="232">TLS ends at home,</text>
+<text class="m c" x="270" y="248">the relay sees only ciphertext</text>
+
+<!-- agent in the home network -->
+<rect class="box" x="30" y="300" width="150" height="60" rx="10"/>
+<text class="t c" x="105" y="325">AI agent</text>
+<text class="m c" x="105" y="345">in your network</text>
+<line class="ln" x1="181" y1="330" x2="384" y2="330" marker-start="url(#a)" marker-end="url(#a)"/>
+<text class="m c" x="282" y="321">MCP, direct</text>
+
+<!-- household -->
+<rect class="box" x="400" y="40" width="200" height="56" rx="10"/>
+<text class="t c" x="500" y="63">Household</text>
+<text class="m c" x="500" y="83">sets mandates, approves</text>
+<line class="ln" x1="500" y1="97" x2="500" y2="119" marker-start="url(#a)" marker-end="url(#a)"/>
+
+<!-- gateway -->
+<rect class="gw" x="385" y="120" width="230" height="270" rx="12"/>
+<text class="g c" x="500" y="150">Gateway</text>
+<text class="m c" x="500" y="170">the only place that decides</text>
+<line class="sep" x1="401" y1="184" x2="599" y2="184"/>
+<circle class="dot" cx="408" cy="206" r="2.6"/><text class="s" x="417" y="210">MCP and OAuth for agents</text>
+<circle class="dot" cx="408" cy="232" r="2.6"/><text class="s" x="417" y="236">mandates: allow, ask, deny</text>
+<circle class="dot" cx="408" cy="258" r="2.6"/><text class="s" x="417" y="262">approvals by the household</text>
+<circle class="dot" cx="408" cy="284" r="2.6"/><text class="s" x="417" y="288">tamper-evident audit log</text>
+<circle class="dot" cx="408" cy="310" r="2.6"/><text class="s" x="417" y="314">web UI and complete API</text>
+<circle class="dot" cx="408" cy="336" r="2.6"/><text class="s" x="417" y="340">relay client, CT watch</text>
+<text class="m c" x="500" y="372">one implementation, in Go</text>
+
+<!-- adapters -->
+<text class="lbl c" x="725" y="124">ADAPTERS</text>
+<line class="ln" x1="616" y1="166" x2="649" y2="166" marker-start="url(#a)" marker-end="url(#a)"/>
+<line class="ln" x1="616" y1="250" x2="649" y2="250" marker-start="url(#a)" marker-end="url(#a)"/>
+<line class="ln" x1="616" y1="334" x2="649" y2="334" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect class="box" x="650" y="135" width="150" height="62" rx="10"/>
+<text class="t c" x="725" y="161">Home Assistant</text>
+<text class="ok c" x="725" y="181">available</text>
+<rect class="box" x="650" y="219" width="150" height="62" rx="10"/>
+<text class="t c" x="725" y="245">KNX</text>
+<text class="m c" x="725" y="265">planned</text>
+<rect class="dash" x="650" y="303" width="150" height="62" rx="10"/>
+<text class="t c" x="725" y="329">more platforms</text>
+<text class="m c" x="725" y="349">any language</text>
+<text class="m c" x="725" y="390">in process or over the API;</text>
+<text class="m c" x="725" y="406">an adapter never decides</text>
+
+<!-- devices -->
+<line class="ln" x1="801" y1="166" x2="829" y2="166" marker-start="url(#a)" marker-end="url(#a)"/>
+<line class="ln" x1="801" y1="250" x2="829" y2="250" marker-start="url(#a)" marker-end="url(#a)"/>
+<line class="ln" x1="801" y1="334" x2="829" y2="334" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect class="box" x="830" y="135" width="100" height="230" rx="10"/>
+<text class="t c" x="880" y="160">Devices</text>
+<text class="m c" x="880" y="186">lights</text>
+<text class="m c" x="880" y="207">switches</text>
+<text class="m c" x="880" y="228">heating</text>
+<text class="m c" x="880" y="249">covers</text>
+<text class="m c" x="880" y="270">locks</text>
+<text class="m c" x="880" y="291">gates</text>
+<text class="m c" x="880" y="312">alarms</text>
+<text class="m c" x="880" y="333">…</text>
+
+<!-- specifications -->
+<text class="lbl" x="20" y="455">OPEN SPECIFICATIONS WITH CONFORMANCE TESTS</text>
+<rect class="box" x="20" y="468" width="320" height="70" rx="10"/>
+<text class="t" x="36" y="495" style="font-size:14px">Relay Specification</text>
+<text class="m" x="36" y="517">relay-spec · reach home without open ports</text>
+<rect class="box" x="365" y="468" width="250" height="70" rx="10"/>
+<text class="t" x="381" y="495" style="font-size:14px">Home-Mandate Specification</text>
+<text class="m" x="381" y="517">spec · spec-ts · spec-py</text>
+<rect class="dash" x="650" y="468" width="280" height="70" rx="10"/>
+<text class="t" x="666" y="495" style="font-size:14px">Gateway Specification</text>
+<text class="m" x="666" y="517">planned · public API, adapter protocol</text>
+</svg>
