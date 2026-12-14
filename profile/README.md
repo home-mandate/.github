@@ -35,8 +35,8 @@ directly.
 
 Open **specifications** keep all of this checkable. The Home-Mandate Specification
 defines mandates, how a request is decided and the audit log; the reference in Go
-and an independent implementation in TypeScript pass the same conformance cases,
-and one in Python is in development. The
+and an independent implementation in TypeScript pass the same conformance cases;
+independent implementations in Python and Java are in development. The
 Relay Specification defines how relays and gateways work together, with tests for
 operators. A Gateway Specification for the public API and the adapter protocol will
 follow once the gateway runs on its own.
@@ -49,7 +49,8 @@ come after that.
 |---|---|---|
 | [spec](https://github.com/home-mandate/spec) | The Home-Mandate Specification: data model, evaluation rule, vocabulary, JSON schemas, conformance cases and test tool; reference evaluator in Go | CC BY 4.0 (text), Apache 2.0 |
 | [spec-ts](https://github.com/home-mandate/spec-ts) | Independent TypeScript implementation of the specification | Apache 2.0 |
-| [spec-py](https://github.com/home-mandate/spec-py) | Independent Python implementation of the specification (in development) | Apache 2.0 |
+| [spec-py](https://github.com/home-mandate/spec-py) | Independent Python implementation of the specification (in development), maintained by [MuriloDPV](https://github.com/MuriloDPV) | Apache 2.0 |
+| [spec-java](https://github.com/home-mandate/spec-java) | Independent Java implementation of the specification (in development), maintained by [smitopher](https://github.com/smitopher) | Apache 2.0 |
 | [ha-home-mandate](https://github.com/home-mandate/ha-home-mandate) | Home-Mandate for Home Assistant: the gateway that enforces mandates in front of Home Assistant | AGPL-3.0-or-later |
 | [relay-spec](https://github.com/home-mandate/relay-spec) | The Home-Mandate Relay Specification: how a gateway at home is reached by cloud agents through a relay that anyone may run, without opening ports; TLS ends at home, the relay only forwards encrypted bytes. Conformance tests for operators, reference code in Go (draft) | CC BY 4.0 (text), Apache 2.0 |
 | [home-mandate.org](https://github.com/home-mandate/home-mandate.org) | Source of the website [home-mandate.org](https://home-mandate.org) | Apache 2.0, CC BY 4.0 (texts) |
