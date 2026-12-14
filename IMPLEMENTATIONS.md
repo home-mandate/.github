@@ -20,10 +20,10 @@ mandates on a platform, such as
 
 | What | Repository | Example |
 |---|---|---|
-| Library in another language | `spec-<language>` | `spec-ts`, `spec-py` |
+| Library in another language | `spec-<language>` | `spec-ts`, `spec-py`, `spec-java` |
 | Bridge for a platform | `<platform>-home-mandate` | `ha-home-mandate` |
 
-The name of a published package (npm, PyPI, …) is agreed when the repository is created.
+The name of a published package (npm, PyPI, Maven Central, …) is agreed when the repository is created.
 
 ## Rights of a maintainer
 
