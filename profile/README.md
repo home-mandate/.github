@@ -41,9 +41,10 @@ Relay Specification defines how relays and gateways work together, with tests fo
 operators. A Gateway Specification for the public API and the adapter protocol will
 follow once the gateway runs on its own.
 
-**Where we are:** today the gateway is part of ha-home-mandate. It moves into a
-repository of its own before ha-home-mandate 1.0; KNX and the Gateway Specification
-come after that.
+**Where we are:** today the gateway is part of ha-home-mandate. It moves into its own
+repository, [gateway](https://github.com/home-mandate/gateway), before ha-home-mandate 1.0.
+There is no code there yet, but its issues already say what it has to do, and comments are
+welcome. KNX and the Gateway Specification come after that.
 
 | Repository | What it is | License |
 |---|---|---|
@@ -52,6 +53,7 @@ come after that.
 | [spec-py](https://github.com/home-mandate/spec-py) | Independent Python implementation of the specification (in development), maintained by [MuriloDPV](https://github.com/MuriloDPV) | Apache 2.0 |
 | [spec-java](https://github.com/home-mandate/spec-java) | Independent Java implementation of the specification (in development), maintained by [smitopher](https://github.com/smitopher) | Apache 2.0 |
 | [ha-home-mandate](https://github.com/home-mandate/ha-home-mandate) | Home-Mandate for Home Assistant: the gateway that enforces mandates in front of Home Assistant | AGPL-3.0-or-later |
+| [gateway](https://github.com/home-mandate/gateway) | The gateway for every platform, with adapters for Home Assistant and others (no code yet, requirements in the issues) | Apache 2.0 |
 | [relay-spec](https://github.com/home-mandate/relay-spec) | The Home-Mandate Relay Specification: how a gateway at home is reached by cloud agents through a relay that anyone may run, without opening ports; TLS ends at home, the relay only forwards encrypted bytes. Conformance tests for operators, reference code in Go (draft) | CC BY 4.0 (text), Apache 2.0 |
 | [home-mandate.org](https://github.com/home-mandate/home-mandate.org) | Source of the website [home-mandate.org](https://home-mandate.org) | Apache 2.0, CC BY 4.0 (texts) |
 
